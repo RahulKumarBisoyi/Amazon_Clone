@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon.in: Online Shopping site in India</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="https://www.amazon.in/favicon.ico" />
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY -->
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="sidebar-logo" />
+    <button class="sidebar-close" onclick="closeSidebar()">&#10005;</button>
+  </div>
+  <div class="sidebar-greeting">Hello, sign in</div>
+  <ul class="sidebar-nav">
+    <li class="sidebar-section-title">Trending</li>
+    <li><a href="#">Best Sellers</a></li>
+    <li><a href="#">New Releases</a></li>
+    <li><a href="#">Movers and Shakers</a></li>
+    <li class="sidebar-section-title">Digital Content & Devices</li>
+    <li><a href="#">Amazon miniTV</a></li>
+    <li><a href="#">Alexa Skills</a></li>
+    <li><a href="#">Amazon Prime Video</a></li>
+    <li><a href="#">Amazon Music</a></li>
+    <li><a href="#">Kindle E-readers & eBooks</a></li>
+    <li><a href="#">Audible Audiobooks</a></li>
+    <li class="sidebar-section-title">Shop By Category</li>
+    <li><a href="#">Electronics</a></li>
+    <li><a href="#">Mobiles</a></li>
+    <li><a href="#">Computers</a></li>
+    <li><a href="#">Fashion</a></li>
+    <li><a href="#">Home & Kitchen</a></li>
+    <li><a href="#">Sports & Outdoors</a></li>
+    <li><a href="#">Beauty & Personal Care</a></li>
+    <li><a href="#">Books</a></li>
+    <li class="sidebar-section-title">Help & Settings</li>
+    <li><a href="#">Your Account</a></li>
+    <li><a href="#">Customer Service</a></li>
+    <li><a href="#">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <!-- Logo -->
+    <a href="index.html" class="header-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" />
+      <span class="logo-in">.in</span>
+    </a>
+
+    <!-- Delivery Location -->
+    <div class="header-location">
+      <span class="location-icon">📍</span>
+      <div>
+        <span class="location-top">Deliver to</span>
+        <span class="location-city">Ghaziabad 201009</span>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="header-search">
+      <select class="search-category">
+        <option>All</option>
+        <option>Electronics</option>
+        <option>Mobiles</option>
+        <option>Books</option>
+        <option>Fashion</option>
+        <option>Home</option>
+      </select>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search Amazon.in" oninput="filterProducts()" />
+      <button class="search-btn">🔍</button>
+    </div>
+
+    <!-- Right Nav -->
+    <div class="header-right">
+      <div class="header-nav-item">
+        <span class="nav-top">Hello, sign in</span>
+        <span class="nav-bottom">Account &amp; Lists ▾</span>
+      </div>
+      <div class="header-nav-item">
+        <span class="nav-top">Returns</span>
+        <span class="nav-bottom">&amp; Orders</span>
+      </div>
+      <a href="cart.html" class="header-cart">
+        <div class="cart-icon-wrap">
+          <span class="cart-count" id="cartCount">0</span>
+          🛒
+        </div>
+        <span class="nav-bottom">Cart</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Nav Bar -->
+  <nav class="header-nav">
+    <button class="hamburger-btn" onclick="openSidebar()">
+      <span>&#9776;</span> All
+    </button>
+    <a href="#">Fresh</a>
+    <a href="#">MX Player</a>
+    <a href="#">Sell</a>
+    <a href="#">Bestsellers</a>
+    <a href="#">Today's Deals</a>
+    <a href="#">Mobiles</a>
+    <a href="#">Prime</a>
+    <a href="#">New Releases</a>
+    <a href="#">Customer Service</a>
+    <a href="#">Electronics</a>
+    <a href="#">Amazon Pay</a>
+    <a href="#">Fashion</a>
+  </nav>
+</header>
+
+<!-- HERO BANNER CAROUSEL -->
+<div class="hero-section" id="heroSection">
+  <div class="carousel">
+    <button class="carousel-btn prev-btn" onclick="prevSlide()">&#10094;</button>
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide active">
+        <img src="/images/Screenshot 2026-06-01 162606.png" alt="Banner 1"  />
+      </div>
+      <div class="carousel-slide">
+        <img src="images/Screenshot 2026-06-01 163014.png" alt="Banner 2" />
+      </div>
+      <div class="carousel-slide">
+        <img src="images/Screenshot 2026-06-01 163025.png" alt="Banner 3" />
+      </div>
+      <div class="carousel-slide">
+        <img src="images/Screenshot 2026-06-01 163036.png" alt="Banner 4" />
+      </div>
+    </div>
+    <button class="carousel-btn next-btn" onclick="nextSlide()">&#10095;</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- CATEGORY SECTIONS ROW 1 -->
+  <section class="category-grid" id="categorySections">
+
+    <div class="category-card">
+      <h3>Appliances for your home | Up to 55% off</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG15/Irfan/GATEWAY/MSO/Appliances-QC-PC-186x116--B08RDL6H79._SY116_CB667322346_.jpg" alt="AC" /><span>Air conditioners</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG15/Irfan/GATEWAY/MSO/Appliances-QC-PC-186x116--B08345R1ZW._SY116_CB667322346_.jpg" alt="Fridge" /><span>Refrigerators</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG15/Irfan/GATEWAY/MSO/Appliances-QC-PC-186x116--B07G5J5FYP._SY116_CB667322346_.jpg" alt="Microwave" /><span>Microwaves</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG15/Irfan/GATEWAY/MSO/186x116---wm._SY116_CB667322346_.jpg" alt="Washing" /><span>Washing machines</span></a>
+      </div>
+      <a href="#" class="see-more">See more</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Revamp your home in style</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG20/Home/2024/Gateway/BTFGW/PCQC/New/1x/final/186x116_Home_furnishings_2._SY116_CB555624324_.jpg" alt="Cushion" /><span>Cushion covers, bedsheets &amp; more</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG20/Home/2024/Gateway/BTFGW/PCQC/New/1x/final/186x116_Home_decor_1._SY116_CB555624324_.jpg" alt="Figurines" /><span>Figurines, vases &amp; more</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG20/Home/2024/Gateway/BTFGW/PCQC/New/1x/final/186x116_Home_storage_1._SY116_CB555624324_.jpg" alt="Storage" /><span>Home storage</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/IMG20/Home/2024/Gateway/BTFGW/PCQC/New/1x/final/186x116_Home_lighting_2._SY116_CB555624324_.jpg" alt="Lighting" /><span>Lighting solutions</span></a>
+      </div>
+      <a href="#" class="see-more">See more</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Up to 75% off | Deals on headphones</h3>
+      <div class="category-items category-single">
+        <a href="#"><img src="https://m.media-amazon.com/images/I/81s-xD5h8xL._SY450_.jpg" alt="Headphones" style="width:100%;height:160px;object-fit:contain;" /></a>
+      </div>
+      <a href="#" class="see-more">See more</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Starting ₹49 | Deals on home essentials</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img18/HomeImprovement/harsmisc/2025/March/Wipes_low_res_V1._SY116_CB549138744_.jpg" alt="Cleaning" /><span>Cleaning supplies</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img18/HomeImprovement/harsmisc/2025/March/Shower_heads_low_res_V1._SY116_CB549138744_.jpg" alt="Bathroom" /><span>Bathroom accessories</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img18/HomeImprovement/harsmisc/2025/March/Tools_low_res_V1._SY116_CB549138744_.jpg" alt="Tools" /><span>Home tools</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img18/HomeImprovement/harsmisc/2025/March/Wallpapers_low_res_V1._SY116_CB549138744_.jpg" alt="Wallpapers" /><span>Wallpapers</span></a>
+      </div>
+      <a href="#" class="see-more">See more</a>
+    </div>
+
+  </section>
+
+  <!-- CATEGORY SECTIONS ROW 2 -->
+  <section class="category-grid" id="categoryGrid2">
+
+    <div class="category-card">
+      <h3>Bulk order discounts + 10% Guaranteed cashback</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/AmazonBusiness/img26/may/gw/2_186_116_1605._SY116_CB763080337_.jpg" alt="Electronics" /><span>Electronics &amp; accessories</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/AmazonBusiness/img26/may/gw/3_186_116_1605._SY116_CB763080337_.jpg" alt="Home App" /><span>Home appliances</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/AmazonBusiness/img26/may/gw/1_186_116_1605._SY116_CB763080337_.jpg" alt="Industrial" /><span>Industrial supplies</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/AmazonBusiness/img26/may/gw/ABStackedLogo186_116_1._SY116_CB763080337_.jpg" alt="Business" style="object-fit:contain;background:#fff;padding:4px;" /><span>Register using GST</span></a>
+      </div>
+      <a href="#" class="see-more">Create a free account</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Starting ₹199 | Amazon Brands &amp; more</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img23/PB/March/Bikram/PC_QC_HOME_SIZE_186_2._SY116_CB567468236_.jpg" alt="Bedsheets" /><span>Starting ₹199 | Bedsheets</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img23/PB/March/Bikram/PC_QC_HOME_SIZE_186_3._SY116_CB567468236_.jpg" alt="Curtains" /><span>Starting ₹199 | Curtains</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img23/PB/March/Bikram/PC_QC_HOME_SIZE_186_4._SY116_CB567468236_.jpg" alt="Ironing" /><span>Minimum 40% off | Ironing board</span></a>
+        <a href="#"><img src="https://images-eu.ssl-images-amazon.com/images/G/31/img23/PB/March/Bikram/PC_QC_HOME_SIZE_186_1._SY116_CB567468236_.jpg" alt="Decor" /><span>Up to 60% off | Home decor</span></a>
+      </div>
+      <a href="#" class="see-more">See more</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Essentials | Up to 60% off</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://m.media-amazon.com/images/I/51gmeCzBXcL._AC_SR120,120_.jpg" alt="Cleaning" /><span>Cleaning accessories</span></a>
+        <a href="#"><img src="https://m.media-amazon.com/images/I/512OahH9dDL._SX240_QL100_AC_SCLZZZZZZZ_.jpg" alt="Tyre"/><span>Cap</span></a>
+        <a href="#"><img src="https://m.media-amazon.com/images/I/51IFniMF9VL._SX240_QL100_AC_SCLZZZZZZZ_.jpg" alt="Helmet" /><span>Rings</span></a>
+        <a href="#"><img src="https://m.media-amazon.com/images/I/81kcfMw+sqS._SX240_QL100_AC_SCLZZZZZZZ_.jpg" alt="Vacuum" /><span>Wallet</span></a>
+      </div>
+      <a href="#" class="see-more">See more</a>
+    </div>
+
+    <div class="category-card">
+      <h3>Up to 50% off | Baby care &amp; toys | Amazon Brands</h3>
+      <div class="category-items">
+        <a href="#"><img src="https://m.media-amazon.com/images/I/61AgMlmSAIL._AC_UL480_FMwebp_QL65_.jpg" alt="Glasses" /><span>Up to 50% off | Baby Glasses</span></a>
+        <a href="#"><img src="https://m.media-amazon.com/images/I/51h8-TSsHYL._AC_UL480_FMwebp_QL65_.jpg" alt="Pillow" /><span>Up to 50% off | Pillow</span></a>
+        <a href="#"><img src="https://m.media-amazon.com/images/I/71oLyiFeseL._AC_UL480_FMwebp_QL65_.jpg" alt="RC Cars" /><span>Starting ₹649 | RC cars</span></a>
+        <a href="#"><img src="https://m.media-amazon.com/images/I/713+-+kPjYL._AC_UL480_FMwebp_QL65_.jpg" alt="Safety" /><span>Up to 50% off | Baby safety</span></a>
+      </div>
+      <a href="#" class="see-more">See all offers</a>
+    </div>
+
+  </section>
+
+  <!-- SMALL BUSINESS BANNER -->
+  <section class="small-biz-section" id="smallBizSection">
+    <div class="small-biz-header">
+      <h3>Min. 30% off | Upgrade your home with products from Small Businesses</h3>
+      <a href="#" class="see-more">See more</a>
+    </div>
+    <div class="small-biz-track-wrap">
+      <button class="sb-nav-btn" onclick="scrollSmallBiz(-1)">&#10094;</button>
+      <div class="small-biz-track" id="smallBizTrack">
+        <img src="https://m.media-amazon.com/images/I/81Zno+84QeL._AC_SY200_.jpg" alt="SB1" />
+        <img src="https://m.media-amazon.com/images/I/51-TYMqgExL._AC_SY200_.jpg" alt="SB2" />
+        <img src="https://m.media-amazon.com/images/I/71qvvMYvDoL._AC_SY200_.jpg" alt="SB3" />
+        <img src="https://m.media-amazon.com/images/I/61RDzbl5+pL._AC_SY200_.jpg" alt="SB4" />
+        <img src="https://m.media-amazon.com/images/I/81MefDqlf0L._AC_SY200_.jpg" alt="SB5" />
+        <img src="https://m.media-amazon.com/images/I/51Cm7JERJtL._AC_SY200_.jpg" alt="SB6" />
+        <img src="https://m.media-amazon.com/images/I/710EeJP-dqL._AC_SY200_.jpg" alt="SB6" />
+        <img src="https://m.media-amazon.com/images/I/711oFuZsMLL._AC_SY200_.jpg" alt="SB6" />
+        <img src="https://m.media-amazon.com/images/I/710g7r0o-jL._AC_SY200_.jpg" alt="SB7" />
+        <img src="https://m.media-amazon.com/images/I/61lU1X0vnxL._AC_SY200_.jpg" alt="SB7" />
+        
+      </div>
+      <button class="sb-nav-btn" onclick="scrollSmallBiz(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="products-section" id="featuredProductsSection">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid" id="productsGrid">
+
+      <div class="product-card" data-name="boAt Rockerz 450 Bluetooth Headphone">
+        <div class="product-badge">Best Seller</div>
+        <img src="https://m.media-amazon.com/images/I/61faDMBMdmL._AC_UY327_FMwebp_QL65_.jpg" alt="boAt Headphone" />
+        <div class="product-info">
+          <p class="product-title">boAt Rockerz 450 Bluetooth On Ear Headphone</p>
+          <div class="product-rating">★★★★☆ <span>(12,453)</span></div>
+          <div class="product-price">₹1,299 <span class="product-mrp">₹2,999</span> <span class="product-discount">57% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'boAt Rockerz 450 Bluetooth On Ear Headphone', 1299, 'https://m.media-amazon.com/images/I/61faDMBMdmL._AC_UY327_FMwebp_QL65_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Samsung 32-inch LED TV">
+        <div class="product-badge">Deal</div>
+        <img src="https://m.media-amazon.com/images/I/71XA+N8Xj1L._AC_UY327_FMwebp_QL65_.jpg" alt="Samsung TV" />
+        <div class="product-info">
+          <p class="product-title">Samsung 80 cm (32 Inches) HD Ready LED Smart TV</p>
+          <div class="product-rating">★★★★☆ <span>(8,201)</span></div>
+          <div class="product-price">₹14,990 <span class="product-mrp">₹24,900</span> <span class="product-discount">40% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Samsung 80 cm HD Ready LED Smart TV', 14990, 'https://m.media-amazon.com/images/I/71XA+N8Xj1L._AC_UY327_FMwebp_QL65_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Apple iPhone 15">
+        <img src="https://m.media-amazon.com/images/I/31mRxdcDb6L._SX342_SY445_QL70_FMwebp_.jpg" alt="iPhone 15" />
+        <div class="product-info">
+          <p class="product-title">Apple iPhone 15 (128 GB) - Black</p>
+          <div class="product-rating">★★★★★ <span>(5,670)</span></div>
+          <div class="product-price">₹69,900 <span class="product-mrp">₹79,900</span> <span class="product-discount">13% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Apple iPhone 15 (128 GB) - Black', 69900, 'https://m.media-amazon.com/images/I/31mRxdcDb6L._SX342_SY445_QL70_FMwebp_.jpg', 'Apple iPhone 15 with 128GB storage and advanced camera system')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Prestige Iron">
+        <div class="product-badge">Limited Deal</div>
+        <img src="https://m.media-amazon.com/images/I/31U1hk8ZZ3S._SX300_SY300_QL70_FMwebp_.jpg" alt="Iron" />
+        <div class="product-info">
+          <p class="product-title">Prestige Dry Iron 1000W with Non-Stick Coated Soleplate</p>
+          <div class="product-rating">★★★★☆ <span>(3,218)</span></div>
+          <div class="product-price">₹649 <span class="product-mrp">₹1,199</span> <span class="product-discount">46% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Prestige Dry Iron 1000W', 649, 'https://m.media-amazon.com/images/I/31U1hk8ZZ3S._SX300_SY300_QL70_FMwebp_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Fastrack Analog Watch">
+        <img src="https://m.media-amazon.com/images/I/41dannBuneL._SX679_.jpg" alt="Watch" />
+        <div class="product-info">
+          <p class="product-title">Fastrack Analog Men's Watch with Black Dial</p>
+          <div class="product-rating">★★★★☆ <span>(7,902)</span></div>
+          <div class="product-price">₹1,295 <span class="product-mrp">₹2,500</span> <span class="product-discount">48% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Fastrack Analog Men\'s Watch', 1295, 'https://m.media-amazon.com/images/I/41dannBuneL._SX679_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Nike Running Shoes">
+        <div class="product-badge">Best Seller</div>
+        <img src="https://m.media-amazon.com/images/I/613l8ZN8TfL._AC_SX569_.jpg" alt="Nike Shoes" />
+        <div class="product-info">
+          <p class="product-title">Nike Men's Revolution 6 Running Shoes</p>
+          <div class="product-rating">★★★★★ <span>(4,120)</span></div>
+          <div class="product-price">₹3,695 <span class="product-mrp">₹6,495</span> <span class="product-discount">43% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Nike Men\'s Revolution 6 Running Shoes', 3695, 'https://m.media-amazon.com/images/I/613l8ZN8TfL._AC_SX569_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Instant Pot Pressure Cooker">
+        <img src="https://m.media-amazon.com/images/I/41OFXY6pMRL._SY300_SX300_QL70_FMwebp_.jpg" alt="Cooker" />
+        <div class="product-info">
+          <p class="product-title">Instant Pot Duo 7-in-1 Electric Pressure Cooker 5.7L</p>
+          <div class="product-rating">★★★★☆ <span>(2,345)</span></div>
+          <div class="product-price">₹7,999 <span class="product-mrp">₹12,000</span> <span class="product-discount">33% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Instant Pot Duo 7-in-1 Electric Pressure Cooker', 7999, 'https://m.media-amazon.com/images/I/41OFXY6pMRL._SY300_SX300_QL70_FMwebp_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Kindle Paperwhite E-Reader">
+        <div class="product-badge">Deal</div>
+        <img src="https://m.media-amazon.com/images/I/61t4Jy1ZMcL._AC_UY327_FMwebp_QL65_.jpg" alt="Kindle" />
+        <div class="product-info">
+          <p class="product-title">Kindle Paperwhite (16 GB) – With a 6.8" display</p>
+          <div class="product-rating">★★★★★ <span>(15,670)</span></div>
+          <div class="product-price">₹13,499 <span class="product-mrp">₹17,999</span> <span class="product-discount">25% off</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(this, 'Kindle Paperwhite (16 GB)', 13499, 'https://m.media-amazon.com/images/I/61t4Jy1ZMcL._AC_UY327_FMwebp_QL65_.jpg')">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="noResults" class="no-results" style="display:none;">
+      <p>No products found for your search.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- BACK TO TOP -->
+<div class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About Amazon</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Amazon Science</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect with Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Make Money with Us</h4>
+      <ul>
+        <li><a href="#">Sell on Amazon</a></li>
+        <li><a href="#">Sell under Amazon Accelerator</a></li>
+        <li><a href="#">Protect and Build Your Brand</a></li>
+        <li><a href="#">Amazon Global Selling</a></li>
+        <li><a href="#">Supply to Amazon</a></li>
+        <li><a href="#">Become an Affiliate</a></li>
+        <li><a href="#">Fulfilment by Amazon</a></li>
+        <li><a href="#">Advertise Your Products</a></li>
+        <li><a href="#">Amazon Pay on Merchants</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Let Us Help You</h4>
+      <ul>
+        <li><a href="#">Your Account</a></li>
+        <li><a href="#">Returns Centre</a></li>
+        <li><a href="#">Recalls and Product Safety Alerts</a></li>
+        <li><a href="#">100% Purchase Protection</a></li>
+        <li><a href="#">Amazon App Download</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <a href="index.html">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="footer-logo" />
+    </a>
+    <div class="footer-bottom-links">
+      <a href="#">Conditions of Use &amp; Sale</a>
+      <a href="#">Privacy Notice</a>
+      <a href="#">Interest-Based Ads Notice</a>
+    </div>
+    <p class="footer-copy">© 1996-2025, Amazon.com, Inc. or its affiliates</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon.in Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="https://www.amazon.in/favicon.ico" />
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY -->
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="sidebar-logo" />
+    <button class="sidebar-close" onclick="closeSidebar()">&#10005;</button>
+  </div>
+  <div class="sidebar-greeting">Hello, sign in</div>
+  <ul class="sidebar-nav">
+    <li class="sidebar-section-title">Trending</li>
+    <li><a href="#">Best Sellers</a></li>
+    <li><a href="#">New Releases</a></li>
+    <li class="sidebar-section-title">Shop By Category</li>
+    <li><a href="#">Electronics</a></li>
+    <li><a href="#">Mobiles</a></li>
+    <li><a href="#">Fashion</a></li>
+    <li><a href="#">Home & Kitchen</a></li>
+    <li class="sidebar-section-title">Help & Settings</li>
+    <li><a href="#">Your Account</a></li>
+    <li><a href="#">Sign In</a></li>
+  </ul>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <a href="index.html" class="header-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" />
+      <span class="logo-in">.in</span>
+    </a>
+    <div class="header-location">
+      <span class="location-icon">📍</span>
+      <div>
+        <span class="location-top">Deliver to</span>
+        <span class="location-city">Ghaziabad 201009</span>
+      </div>
+    </div>
+    <div class="header-search">
+      <select class="search-category">
+        <option>All</option>
+        <option>Electronics</option>
+        <option>Mobiles</option>
+      </select>
+      <input type="text" class="search-input" placeholder="Search Amazon.in" />
+      <button class="search-btn">🔍</button>
+    </div>
+    <div class="header-right">
+      <div class="header-nav-item">
+        <span class="nav-top">Hello, sign in</span>
+        <span class="nav-bottom">Account &amp; Lists ▾</span>
+      </div>
+      <div class="header-nav-item">
+        <span class="nav-top">Returns</span>
+        <span class="nav-bottom">&amp; Orders</span>
+      </div>
+      <a href="cart.html" class="header-cart">
+        <div class="cart-icon-wrap">
+          <span class="cart-count" id="cartCount">0</span>
+          🛒
+        </div>
+        <span class="nav-bottom">Cart</span>
+      </a>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <button class="hamburger-btn" onclick="openSidebar()">&#9776; All</button>
+    <a href="index.html">Fresh</a>
+    <a href="index.html">MX Player</a>
+    <a href="index.html">Sell</a>
+    <a href="index.html">Bestsellers</a>
+    <a href="index.html">Today's Deals</a>
+    <a href="index.html">Mobiles</a>
+    <a href="index.html">Prime</a>
+    <a href="index.html">Customer Service</a>
+  </nav>
+</header>
+
+<!-- PURCHASE SUCCESS -->
+<div id="purchaseSuccess" class="purchase-success">
+  <h2>🎉 Purchase Successful!</h2>
+  <p>Thank you for your order. Your items will be delivered soon.</p>
+  <a href="index.html" style="display:inline-block;margin-top:14px;color:#3c763d;font-weight:700;text-decoration:underline;">Continue Shopping</a>
+</div>
+
+<!-- CART CONTENT -->
+<div id="cartContent">
+  <!-- Filled by JS -->
+</div>
+
+<!-- BACK TO TOP -->
+<div class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About Amazon</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Amazon Science</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect with Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Make Money with Us</h4>
+      <ul>
+        <li><a href="#">Sell on Amazon</a></li>
+        <li><a href="#">Become an Affiliate</a></li>
+        <li><a href="#">Fulfilment by Amazon</a></li>
+        <li><a href="#">Advertise Your Products</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Let Us Help You</h4>
+      <ul>
+        <li><a href="#">Your Account</a></li>
+        <li><a href="#">Returns Centre</a></li>
+        <li><a href="#">100% Purchase Protection</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a href="index.html">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="footer-logo" />
+    </a>
+    <div class="footer-bottom-links">
+      <a href="#">Conditions of Use &amp; Sale</a>
+      <a href="#">Privacy Notice</a>
+      <a href="#">Interest-Based Ads</a>
+    </div>
+    <p class="footer-copy">© 1996-2025, Amazon.com, Inc. or its affiliates</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  function renderCart() {
+    const cart = getCart();
+    const container = document.getElementById('cartContent');
+
+    if (!cart.length) {
+      container.innerHTML = `
+        <div class="cart-empty">
+          <h2>Your Amazon Cart is empty</h2>
+          <p style="margin:12px 0 16px;color:#555;">Your shopping cart lives to serve. Give it purpose — fill it with groceries, clothing, household supplies, electronics, and more.</p>
+          <a href="index.html">Continue shopping</a>
+        </div>`;
+      return;
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+    let itemsHTML = cart.map((item, idx) => `
+      <div class="cart-item" id="item-${idx}">
+        <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/120x120?text=No+Image'" />
+        <div class="cart-item-details">
+          <p class="cart-item-title">${item.name}</p>
+          <p class="cart-item-stock">In stock</p>
+          <p style="font-size:12px;color:#555;margin-bottom:8px;">FREE delivery <strong>Fri, 6 Jun</strong></p>
+          <div class="cart-item-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+            <div class="qty-display">${item.qty}</div>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            <span class="cart-item-delete" onclick="removeItem(${idx})">Delete</span>
+            <span class="cart-item-delete" onclick="saveForLater(${idx})">Save for later</span>
+          </div>
+        </div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+      </div>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="cart-page">
+        <div class="cart-main">
+          <h1>Shopping Cart</h1>
+          <div class="cart-price-col">Price</div>
+          ${itemsHTML}
+          <div class="cart-subtotal-row">
+            Subtotal (${totalQty} item${totalQty !== 1 ? 's' : ''}):
+            <strong>₹${subtotal.toLocaleString('en-IN')}</strong>
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-summary-total">
+            Subtotal (${totalQty} item${totalQty !== 1 ? 's' : ''}):<br/>
+            <strong style="font-size:22px;">₹${subtotal.toLocaleString('en-IN')}</strong>
+          </div>
+          <div style="font-size:13px;margin-bottom:14px;">
+            <input type="checkbox" id="giftCheck" style="margin-right:6px;" />
+            <label for="giftCheck">This order contains a gift</label>
+          </div>
+          <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Buy</button>
+          <button class="buy-now-btn" onclick="buyNow()">Buy Now</button>
+          <p style="font-size:11px;color:#888;margin-top:12px;text-align:center;">
+            EMI available. No Cost EMI on select cards.
+          </p>
+        </div>
+      </div>`;
+  }
+
+  function changeQty(idx, delta) {
+    const cart = getCart();
+    cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+    saveCart(cart);
+    updateCartCount();
+    renderCart();
+  }
+
+  function removeItem(idx) {
+    const cart = getCart();
+    cart.splice(idx, 1);
+    saveCart(cart);
+    updateCartCount();
+    renderCart();
+  }
+
+  function saveForLater(idx) {
+    removeItem(idx);
+  }
+
+  function proceedToCheckout() {
+    buyNow();
+  }
+
+  function buyNow() {
+    saveCart([]);
+    updateCartCount();
+    document.getElementById('cartContent').innerHTML = '';
+    const successEl = document.getElementById('purchaseSuccess');
+    successEl.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Init
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCartCount();
+    renderCart();
+  });
+</script>
+</body>
+</html>
